@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Jira Helper Chrome Extension
 
 Jira 페이지에서 이슈 키를 자동으로 감지하고 시각화 기능을 제공하는 Chrome Extension입니다.
@@ -62,3 +63,7 @@ Jira 페이지에서 이슈 키를 자동으로 감지하고 시각화 기능을
 - 시각화 데이터를 Jira 이슈에서 자동 생성
 - 팀별, 프로젝트별 필터링 기능 강화
 
+=======
+# JIRA_Extension
+Jira talk visualization tab chrome extension
+>>>>>>> 6437e3b9b76028535b5bdf4b8a64ea52927d790f
