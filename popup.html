@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jira Helper</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 12px; }
+      .row { margin-bottom: 8px; }
+      button { padding: 6px 10px; cursor: pointer; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </head>
+  <body>
+    <div class="row"><strong>현재 탭</strong>: <span id="url" class="mono">-</span></div>
+    <div class="row"><strong>이슈 키</strong>: <span id="issueKey" class="mono">-</span></div>
+    <div class="row"><button id="refresh">다시 확인</button></div>
+    <script src="popup.js"></script>
+  </body>
+  </html>

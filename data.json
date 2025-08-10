@@ -1,0 +1,269 @@
+{
+  "nodes": [
+    {
+      "id": "company",
+      "name": "테크솔루션즈",
+      "type": "company",
+      "value": 20,
+      "color": "#2E86AB",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "team1",
+      "name": "개발팀",
+      "type": "team",
+      "value": 15,
+      "color": "#A23B72",
+      "x": -100,
+      "y": -80
+    },
+    {
+      "id": "team2",
+      "name": "기획팀",
+      "type": "team",
+      "value": 12,
+      "color": "#A23B72",
+      "x": 100,
+      "y": -80
+    },
+    {
+      "id": "person1",
+      "name": "김개발",
+      "type": "person",
+      "value": 10,
+      "color": "#C73E1D",
+      "x": -150,
+      "y": -120
+    },
+    {
+      "id": "person2",
+      "name": "이기획",
+      "type": "person",
+      "value": 10,
+      "color": "#C73E1D",
+      "x": 150,
+      "y": -120
+    },
+    {
+      "id": "person3",
+      "name": "박디자인",
+      "type": "person",
+      "value": 10,
+      "color": "#C73E1D",
+      "x": 0,
+      "y": -120
+    },
+    {
+      "id": "meeting1",
+      "name": "주간회의",
+      "type": "meeting",
+      "value": 8,
+      "color": "#4CAF50",
+      "x": -50,
+      "y": -40
+    },
+    {
+      "id": "meeting2",
+      "name": "프로젝트검토",
+      "type": "meeting",
+      "value": 8,
+      "color": "#4CAF50",
+      "x": 50,
+      "y": -40
+    },
+    {
+      "id": "task1",
+      "name": "사용자인증",
+      "type": "task",
+      "value": 6,
+      "color": "#FF9800",
+      "x": -120,
+      "y": -160
+    },
+    {
+      "id": "task2",
+      "name": "데이터베이스설계",
+      "type": "task",
+      "value": 6,
+      "color": "#FF9800",
+      "x": -60,
+      "y": -160
+    },
+    {
+      "id": "task3",
+      "name": "UI/UX개선",
+      "type": "task",
+      "value": 6,
+      "color": "#FF9800",
+      "x": 60,
+      "y": -160
+    },
+    {
+      "id": "task4",
+      "name": "API개발",
+      "type": "task",
+      "value": 6,
+      "color": "#FF9800",
+      "x": 120,
+      "y": -160
+    },
+    {
+      "id": "todo1",
+      "name": "테스트코드작성",
+      "type": "todo",
+      "value": 5,
+      "color": "#9C27B0",
+      "x": -90,
+      "y": -200
+    },
+    {
+      "id": "todo2",
+      "name": "문서화",
+      "type": "todo",
+      "value": 5,
+      "color": "#9C27B0",
+      "x": 90,
+      "y": -200
+    },
+    {
+      "id": "tech1",
+      "name": "React",
+      "type": "technology",
+      "value": 8,
+      "color": "#2196F3",
+      "x": -180,
+      "y": -200
+    },
+    {
+      "id": "tech2",
+      "name": "Node.js",
+      "type": "technology",
+      "value": 8,
+      "color": "#2196F3",
+      "x": -120,
+      "y": -200
+    },
+    {
+      "id": "tech3",
+      "name": "MongoDB",
+      "type": "technology",
+      "value": 8,
+      "color": "#2196F3",
+      "x": 120,
+      "y": -200
+    }
+  ],
+  "links": [
+    {
+      "source": "company",
+      "target": "team1",
+      "value": 0.9
+    },
+    {
+      "source": "company",
+      "target": "team2",
+      "value": 0.9
+    },
+    {
+      "source": "team1",
+      "target": "person1",
+      "value": 0.8
+    },
+    {
+      "source": "team2",
+      "target": "person2",
+      "value": 0.8
+    },
+    {
+      "source": "team2",
+      "target": "person3",
+      "value": 0.8
+    },
+    {
+      "source": "company",
+      "target": "meeting1",
+      "value": 0.7
+    },
+    {
+      "source": "company",
+      "target": "meeting2",
+      "value": 0.7
+    },
+    {
+      "source": "meeting1",
+      "target": "task1",
+      "value": 0.6
+    },
+    {
+      "source": "meeting1",
+      "target": "task2",
+      "value": 0.6
+    },
+    {
+      "source": "meeting2",
+      "target": "task3",
+      "value": 0.6
+    },
+    {
+      "source": "meeting2",
+      "target": "task4",
+      "value": 0.6
+    },
+    {
+      "source": "task1",
+      "target": "tech1",
+      "value": 0.5
+    },
+    {
+      "source": "task1",
+      "target": "tech2",
+      "value": 0.5
+    },
+    {
+      "source": "task2",
+      "target": "tech2",
+      "value": 0.5
+    },
+    {
+      "source": "task3",
+      "target": "tech1",
+      "value": 0.5
+    },
+    {
+      "source": "task4",
+      "target": "tech3",
+      "value": 0.5
+    },
+    {
+      "source": "task1",
+      "target": "todo1",
+      "value": 0.4
+    },
+    {
+      "source": "task2",
+      "target": "todo2",
+      "value": 0.4
+    },
+    {
+      "source": "person1",
+      "target": "tech1",
+      "value": 0.6
+    },
+    {
+      "source": "person1",
+      "target": "tech2",
+      "value": 0.6
+    },
+    {
+      "source": "person2",
+      "target": "tech3",
+      "value": 0.6
+    },
+    {
+      "source": "person3",
+      "target": "tech1",
+      "value": 0.6
+    }
+  ]
+}
