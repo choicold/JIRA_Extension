@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Refiner - Claude AI</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .config-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: #007cba;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            transition: background-color 0.2s;
+        }
+        
+        button:hover {
+            background-color: #005a87;
+        }
+        
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .success {
+            color: #4CAF50;
+            background-color: #E8F5E8;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        
+        .error {
+            color: #f44336;
+            background-color: #FFEBEE;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        
+        .loading {
+            color: #2196F3;
+            background-color: #E3F2FD;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        
+        .output-section {
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        
+        .json-output {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .progress {
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: #4CAF50;
+            height: 8px;
+            transition: width 0.3s ease;
+        }
+        
+        .example-transcript {
+            background-color: #f0f8ff;
+            border: 1px solid #b0d4f1;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        
+        .example-transcript:hover {
+            background-color: #e6f3ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Data Refiner</h1>
+            <p>Claude AI를 활용한 회의 녹취록 구조화 도구</p>
+        </div>
+
+        <div class="config-section">
+            <h3>🔧 API 설정</h3>
+            <div class="form-group">
+                <label for="apiKey">Claude API Key:</label>
+                <input type="password" id="apiKey" placeholder="sk-ant-api03-...">
+                <small>API 키는 localStorage에 저장됩니다. 비워두면 configure.js의 키를 사용합니다.</small>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h3>📝 회의 녹취록 입력</h3>
+            <div class="form-group">
+                <label for="transcript">녹취록:</label>
+                <textarea id="transcript" placeholder="회의 녹취록을 여기에 입력하세요..."></textarea>
+            </div>
+            
+            <div style="margin: 15px 0;">
+                <strong>예제 사용하기:</strong>
+                <div class="example-transcript" onclick="loadExampleTranscript()">
+                    📋 예제 회의 녹취록 불러오기
+                </div>
+            </div>
+            
+            <button id="processBtn" onclick="processTranscript()">🚀 처리 시작</button>
+            <button onclick="clearAll()">🗑️ 모두 지우기</button>
+        </div>
+
+        <div id="progressSection" style="display: none;">
+            <div class="progress">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+            <div id="statusMessage" class="loading">처리 중...</div>
+        </div>
+
+        <div class="output-section" id="outputSection" style="display: none;">
+            <h3>📊 처리 결과</h3>
+            <div id="outputMessage"></div>
+            <div class="json-output" id="jsonOutput"></div>
+            
+            <div style="margin-top: 15px;">
+                <button onclick="downloadResult()">💾 JSON 다운로드</button>
+                <button onclick="updateVisualization()">🎯 시각화 업데이트</button>
+                <button onclick="copyToClipboard()">📋 클립보드 복사</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="configure.js"></script>
+    <script src="data-refiner.js"></script>
+    <script>
+        let refinerManager;
+        let lastProcessedData;
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedApiKey();
+        });
+
+        // API 키 저장/로드
+        function loadSavedApiKey() {
+            const savedKey = localStorage.getItem('claude_api_key');
+            if (savedKey) {
+                document.getElementById('apiKey').value = savedKey;
+            } else if (typeof config !== 'undefined' && config.CLAUDE_API_KEY) {
+                // localStorage에 키가 없으면 configure.js에서 기본값을 가져옵니다.
+                const defaultApiKey = config.CLAUDE_API_KEY;
+                document.getElementById('apiKey').value = defaultApiKey;
+            }
+        }
+
+        function saveApiKey() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            if (apiKey) {
+                localStorage.setItem('claude_api_key', apiKey);
+            }
+        }
+
+        // 예제 녹취록 로드
+        function loadExampleTranscript() {
+            const example = `UNITHON 해커톤 팀 회의
+참석자: 김개발(풀스택 개발자), 이디자인(UI/UX 디자이너), 박기획(프로덕트 매니저)
+프로젝트: JIRA 확장 프로그램
+
+김개발: 안녕하세요, JIRA 확장 프로그램 개발에 대해 논의하겠습니다.
+이디자인: 네, amChart를 사용한 시각화 작업을 담당하고 있습니다.
+박기획: 사용자 경험 개선을 위해 Claude AI 연동이 필요합니다.
+김개발: React와 JavaScript로 프론트엔드를 구현하겠습니다.
+이디자인: Force-directed tree 시각화가 핵심 기능이네요.
+박기획: 데이터 정제와 실시간 업데이트가 중요합니다.
+김개발: API 문서화와 테스트 코드도 작성해야겠습니다.
+이디자인: 다음주까지 프로토타입을 완성하겠습니다.`;
+            
+            document.getElementById('transcript').value = example;
+        }
+
+        // 녹취록 처리
+        async function processTranscript() {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const transcript = document.getElementById('transcript').value.trim();
+
+            if (!apiKey) {
+                showError('API 키를 입력해주세요.');
+                return;
+            }
+
+            if (!transcript) {
+                showError('녹취록을 입력해주세요.');
+                return;
+            }
+
+            saveApiKey();
+            
+            try {
+                // UI 상태 변경
+                document.getElementById('processBtn').disabled = true;
+                document.getElementById('progressSection').style.display = 'block';
+                document.getElementById('outputSection').style.display = 'none';
+                
+                updateProgress(20, '데이터 정제기 초기화 중...');
+                
+                // 데이터 정제기 초기화
+                refinerManager = new DataRefinerManager(apiKey);
+                
+                updateProgress(40, 'Claude AI 처리 중...');
+                
+                // 녹취록 처리
+                const result = await refinerManager.processTranscriptForVisualization(transcript);
+                
+                updateProgress(80, '결과 검증 중...');
+                
+                // 결과 저장
+                lastProcessedData = result;
+                
+                updateProgress(100, '완료!');
+                
+                // 결과 표시
+                showResult(result);
+                
+            } catch (error) {
+                console.error('처리 오류:', error);
+                showError('처리 중 오류가 발생했습니다: ' + error.message);
+            } finally {
+                document.getElementById('processBtn').disabled = false;
+                setTimeout(() => {
+                    document.getElementById('progressSection').style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        // 진행 상태 업데이트
+        function updateProgress(percent, message) {
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('statusMessage').textContent = message;
+        }
+
+        // 결과 표시
+        function showResult(data) {
+            document.getElementById('outputSection').style.display = 'block';
+            document.getElementById('outputMessage').innerHTML = `
+                <div class="success">
+                    ✅ 처리 완료! 
+                    노드: ${data.nodes.length}개, 링크: ${data.links.length}개 생성됨
+                </div>
+            `;
+            
+            document.getElementById('jsonOutput').textContent = JSON.stringify(data, null, 2);
+            
+            // 결과 섹션으로 스크롤
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 오류 표시
+        function showError(message) {
+            document.getElementById('outputSection').style.display = 'block';
+            document.getElementById('outputMessage').innerHTML = `
+                <div class="error">❌ ${message}</div>
+            `;
+            document.getElementById('jsonOutput').textContent = '';
+        }
+
+        // 결과 다운로드
+        function downloadResult() {
+            if (!lastProcessedData) {
+                alert('처리된 데이터가 없습니다.');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(lastProcessedData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'refined-data.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 시각화 업데이트
+        function updateVisualization() {
+            if (!lastProcessedData) {
+                alert('처리된 데이터가 없습니다.');
+                return;
+            }
+            
+            // data.json 업데이트를 시뮬레이션 (실제로는 서버에 저장해야 함)
+            if (typeof updateVisualizationData === 'function') {
+                updateVisualizationData(lastProcessedData);
+                alert('시각화가 업데이트되었습니다!');
+            } else {
+                // 새 탭에서 시각화 페이지 열기
+                const dataUrl = 'data:application/json;base64,' + btoa(JSON.stringify(lastProcessedData));
+                window.open('visualization.html?data=' + encodeURIComponent(dataUrl), '_blank');
+            }
+        }
+
+        // 클립보드 복사
+        function copyToClipboard() {
+            if (!lastProcessedData) {
+                alert('처리된 데이터가 없습니다.');
+                return;
+            }
+            
+            const dataStr = JSON.stringify(lastProcessedData, null, 2);
+            navigator.clipboard.writeText(dataStr).then(() => {
+                alert('클립보드에 복사되었습니다!');
+            }).catch(err => {
+                console.error('복사 실패:', err);
+                alert('복사에 실패했습니다.');
+            });
+        }
+
+        // 모두 지우기
+        function clearAll() {
+            if (confirm('모든 내용을 지우시겠습니까?')) {
+                document.getElementById('transcript').value = '';
+                document.getElementById('outputSection').style.display = 'none';
+                document.getElementById('progressSection').style.display = 'none';
+                lastProcessedData = null;
+            }
+        }
+    </script>
+</body>
+</html>
