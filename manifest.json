@@ -32,7 +32,9 @@
         "visualization.css",
         "data-refiner.js",
         "data.json",
-        "config.js"
+        "config.js",
+        "notion.js",
+        "amcharts5/*"
       ],
       "matches": ["https://*.atlassian.net/*"]
     }

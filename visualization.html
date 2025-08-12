@@ -13,9 +13,9 @@
     <div id="app">
       <header>
         <h2>프로젝트 관계도 시각화</h2>
-        <p>회사, 팀, 인원, 회의, 업무, 기술 스택 간의 관계를 시각화합니다</p>
       </header>
       
+<<<<<<< Updated upstream
       <!-- Claude AI 데이터 정제 섹션 -->
       <section class="data-refiner">
         <div class="refiner-header">
@@ -43,6 +43,19 @@
           <div id="processingStatus" class="status-message" style="display: none;"></div>
         </div>
       </section>
+=======
+      <section class="notion-search">
+        <h3>회의록 검색 및 시각화</h3>
+        <p>원하는 회의록을 검색하고 선택하면 바로 시각화 그래프가 생성됩니다</p>
+        <div class="control-group">
+          <input type="text" id="notionQuery" placeholder="검색어 입력...">
+          <button id="searchNotion">검색</button>
+          <div id="notionSuggestions"></div>
+        </div>
+        <div id="notionResults"></div>
+      </section>
+      
+>>>>>>> Stashed changes
 
       <section class="controls">
         <div class="control-group">
@@ -74,23 +87,6 @@
       
       <section class="visualization">
         <div id="chartdiv" style="width: 100%; height: 600px;"></div>
-      </section>
-      
-      <section class="info-panel">
-        <div class="info-card">
-          <h3>노드 정보</h3>
-          <div id="nodeInfo">노드를 클릭하면 상세 정보가 표시됩니다</div>
-        </div>
-        
-        <div class="info-card">
-          <h3>통계</h3>
-          <div id="stats">
-            <p>총 노드: <span id="totalNodes">0</span></p>
-            <p>총 연결: <span id="totalLinks">0</span></p>
-            <p>표시된 노드: <span id="visibleNodes">0</span></p>
-            <p>표시된 연결: <span id="visibleLinks">0</span></p>
-          </div>
-        </div>
       </section>
     </div>
     

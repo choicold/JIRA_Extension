@@ -663,7 +663,10 @@ function showVisualizationRoute(active) {
     applySelectedToVisualizationTab();
     markDeactivatedTabsForVisualization(true);
     __jiraHelperVisualizationActive = true;
-    try { history.replaceState(null, "", "#visualization"); } catch (_) {}
+    // URL 업데이트는 이미 올바른 해시가 있을 때만 수행
+    if (location.hash !== "#visualization") {
+      try { history.replaceState(null, "", "#visualization"); } catch (_) {}
+    }
   } else {
     container.style.display = "none";
     container.style.height = "";
@@ -830,10 +833,10 @@ function initObserversForDynamicNavigation() {
   const onUrlChange = () => {
     try { ensureVisualizationTabInjected(); } catch (_) {}
     try {
-      // URL 해시로 직접 접근 시 자동 활성화
-      if (location.hash === "#visualization") {
+      // URL 해시로 직접 접근 시 자동 활성화 (무한 루프 방지)
+      if (location.hash === "#visualization" && !__jiraHelperVisualizationActive) {
         showVisualizationRoute(true);
-      } else if (__jiraHelperVisualizationActive) {
+      } else if (location.hash !== "#visualization" && __jiraHelperVisualizationActive) {
         // 다른 라우트로 이동한 경우 비활성화
         showVisualizationRoute(false);
       }

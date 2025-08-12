@@ -71,7 +71,6 @@ async function loadData() {
 
     lastFilteredData = { ...originalData };
     createChart();
-    updateStats(originalData.nodes.length, originalData.links.length);
 
   } catch (error) {
     console.error("[Jira Helper] 데이터 로딩 오류:", error);
@@ -79,7 +78,7 @@ async function loadData() {
   }
 }
 
-// 외부에서 데이터를 업데이트하는 함수 (Claude AI 연동용)
+// 외부에서 데이터를 업데이트하는 함수 (Notion 연동용)
 function updateVisualizationData(newData) {
   try {
     if (!newData.nodes || !newData.links) {
@@ -92,7 +91,6 @@ function updateVisualizationData(newData) {
     if (series) {
       const hierarchicalData = buildHierarchy(newData.nodes, newData.links);
       series.data.setAll(hierarchicalData ? [hierarchicalData] : []);
-      updateStats(newData.nodes.length, newData.links.length);
     }
     
     console.log("[Jira Helper] 시각화 데이터가 업데이트되었습니다");
@@ -163,7 +161,7 @@ function createChart() {
     });
     series.nodes.template.events.on("click", (ev) => {
       const data = ev.target.dataItem?.dataContext;
-      if (data) showNodeInfo(data);
+      if (data) console.log('Node clicked:', data);
     });
 
     const hierarchicalData = buildHierarchy(originalData.nodes, originalData.links);
@@ -193,6 +191,7 @@ function setupEventListeners() {
         }
     });
     document.getElementById('exportData').addEventListener('click', exportFilteredData);
+<<<<<<< Updated upstream
     
     // Claude AI 데이터 정제 이벤트 리스너
     setupDataRefinerListeners();
@@ -345,6 +344,8 @@ function showStatus(message, type = 'info') {
 function hideStatus() {
     const statusElement = document.getElementById('processingStatus');
     statusElement.style.display = 'none';
+=======
+>>>>>>> Stashed changes
 }
 
 // 데이터 필터링 (개선된 로직)
@@ -400,13 +401,6 @@ function filterData() {
 
   const hierarchicalData = buildHierarchy(finalNodes, finalLinks);
   series.data.setAll(hierarchicalData ? [hierarchicalData] : []);
-  updateStats(finalNodes.length, finalLinks.length);
-}
-
-// 노드 정보 표시
-function showNodeInfo(node) {
-  const info = `<div class="node-info"><h4>${node.name}</h4><p><strong>타입:</strong> ${getTypeName(node.type)}</p><p><strong>값:</strong> ${node.value || 'N/A'}</p></div>`;
-  document.getElementById('nodeInfo').innerHTML = info;
 }
 
 // 타입 이름 변환
@@ -417,14 +411,6 @@ function getTypeName(type) {
     'requirement': '요구사항', 'idea': '아이디어'
   };
   return typeNames[type] || type;
-}
-
-// 통계 업데이트
-function updateStats(nodeCount, linkCount) {
-  document.getElementById('totalNodes').textContent = originalData.nodes.length;
-  document.getElementById('totalLinks').textContent = originalData.links.length;
-  document.getElementById('visibleNodes').textContent = nodeCount;
-  document.getElementById('visibleLinks').textContent = linkCount;
 }
 
 // 필터링된 데이터 내보내기
